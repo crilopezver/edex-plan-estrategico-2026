@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan de Relanzamiento Estratégico — Edex Gobierna</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --azul:#0b3a7a; --azul2:#13509e; --azul-dark:#082a5a;
+    --ambar:#f59e0b; --ambar2:#fbbf24;
+    --tinta:#1e293b; --gris:#64748b; --linea:#e2e8f0; --fondo:#f4f6fb;
+    --verde:#16a34a; --rojo:#dc2626;
+  }
+  body{ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--tinta); background:var(--fondo); line-height:1.5; -webkit-font-smoothing:antialiased; }
+  .wrap{ max-width:920px; margin:0 auto; padding:0 0 40px; background:#fff; box-shadow:0 0 40px rgba(8,42,90,.06); }
+  header{ background:linear-gradient(135deg,var(--azul-dark),var(--azul) 55%,var(--azul2)); color:#fff; padding:38px 44px 34px; position:relative; overflow:hidden; }
+  header::after{ content:""; position:absolute; right:-60px; top:-60px; width:280px; height:280px; background:radial-gradient(circle,rgba(245,158,11,.22),transparent 70%); }
+  .kicker{ font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--ambar2); font-weight:700; }
+  header h1{ font-size:31px; font-weight:800; margin:8px 0 2px; letter-spacing:-.01em; }
+  header h1 span{ color:var(--ambar2); }
+  header .brand{ font-size:22px; font-weight:800; color:var(--ambar2); margin-bottom:12px; }
+  .verdict{ font-size:16px; color:#eaf1fb; max-width:720px; font-weight:600; }
+  .objbox{ margin-top:16px; font-size:13.5px; color:#dbe7fb; max-width:720px; background:rgba(255,255,255,.07); border-left:3px solid var(--ambar); padding:11px 15px; border-radius:0 10px 10px 0; }
+  .meta{ margin-top:16px; font-size:12.5px; color:#9fc0ef; }
+  /* sections */
+  section{ padding:30px 44px; border-bottom:1px solid var(--linea); break-inside:avoid; }
+  section.alt{ background:#fbfcfe; }
+  .h2{ font-size:12.5px; letter-spacing:.11em; text-transform:uppercase; color:var(--azul); font-weight:800; }
+  .htitle{ font-size:20px; font-weight:800; color:var(--tinta); letter-spacing:-.01em; margin:5px 0 12px; }
+  section p{ font-size:14px; color:#334155; margin:5px 0; }
+  .lbl{ font-size:13px; font-weight:800; color:var(--tinta); margin:14px 0 6px; }
+  /* chain flow */
+  .chain{ display:flex; flex-wrap:wrap; align-items:stretch; gap:7px; margin:8px 0 2px; }
+  .chain .cx{ background:#eaf3ff; border:1px solid #bcd6f5; color:var(--azul); border-radius:11px; padding:11px 12px; font-size:12.5px; font-weight:800; text-align:center; flex:1 1 110px; display:flex; flex-direction:column; justify-content:center; gap:3px; }
+  .chain .cx small{ font-weight:600; color:var(--gris); font-size:11px; }
+  .chain .cx.last{ background:#fff7ec; border-color:#f3d9ad; color:#b45309; }
+  .chain .ar{ display:flex; align-items:center; color:#94a3b8; font-weight:800; font-size:16px; }
+  @media(max-width:640px){ .chain{ flex-direction:column; } .chain .ar{ transform:rotate(90deg); justify-content:center; } }
+  /* before/after */
+  .ba{ display:flex; flex-direction:column; gap:10px; margin-top:6px; }
+  .barow{ display:flex; gap:12px; align-items:center; flex-wrap:wrap; border-radius:12px; padding:13px 16px; }
+  .barow.old{ background:#f8fafc; border:1px solid #e2e8f0; }
+  .barow.new{ background:#eaf3ff; border:1px solid #bcd6f5; }
+  .batag{ font-size:10.5px; text-transform:uppercase; letter-spacing:.06em; padding:4px 11px; border-radius:10px; font-weight:800; }
+  .barow.old .batag{ background:#e2e8f0; color:#475569; }
+  .barow.new .batag{ background:#fff7ec; color:#b45309; }
+  .barow .ch{ font-weight:800; font-size:14.5px; }
+  .barow.old .ch{ color:#475569; } .barow.new .ch{ color:var(--azul); }
+  /* chips / pills */
+  .chips{ display:flex; flex-wrap:wrap; gap:7px; margin-top:8px; }
+  .chip{ background:#eaf3ff; border:1px solid #bcd6f5; color:var(--azul2); border-radius:11px; padding:6px 12px; font-size:12.5px; font-weight:700; }
+  .chip.gris{ background:#f1f5f9; border-color:#e2e8f0; color:#475569; }
+  .qbox{ display:flex; flex-wrap:wrap; gap:9px; margin-top:8px; }
+  .q{ background:#fff7ec; border:1px solid #f3d9ad; color:#b45309; border-radius:11px; padding:9px 15px; font-weight:800; font-size:14.5px; }
+  /* generic cards grid */
+  .cards{ display:grid; gap:12px; }
+  .g2{ grid-template-columns:1fr 1fr; } .g3{ grid-template-columns:repeat(3,1fr); } .g4{ grid-template-columns:repeat(4,1fr); }
+  @media(max-width:760px){ .g3,.g4{ grid-template-columns:1fr 1fr; } }
+  @media(max-width:520px){ .g2,.g3,.g4{ grid-template-columns:1fr; } }
+  .cc{ background:#fbfcfe; border:1px solid var(--linea); border-radius:12px; padding:15px 16px; }
+  .cc h4{ font-size:14px; font-weight:800; color:var(--azul); margin-bottom:5px; }
+  .cc p{ font-size:12.5px; color:var(--gris); margin:0; }
+  /* icon list */
+  ul.ico{ list-style:none; }
+  ul.ico li{ position:relative; padding:5px 0 5px 20px; font-size:13px; color:#334155; }
+  ul.ico li::before{ content:""; position:absolute; left:0; top:11px; width:8px; height:8px; border-radius:3px; background:var(--ambar); }
+  ul.ico.ok li::before{ content:"✓"; background:none; color:var(--verde); font-weight:900; top:3px; font-size:13px; }
+  ul.ico.no li::before{ content:"✕"; background:none; color:var(--rojo); font-weight:900; top:3px; font-size:12px; }
+  ul.ico.cols{ columns:2; column-gap:26px; } @media(max-width:600px){ ul.ico.cols{ columns:1; } }
+  /* motor card (jugada-style) */
+  .jg{ border-radius:16px; padding:22px 24px; color:#fff; background:linear-gradient(160deg,var(--azul2),var(--azul)); }
+  .jg .tag{ display:inline-block; background:var(--ambar); color:#3a2400; font-size:10.5px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; padding:4px 11px; border-radius:10px; }
+  .jg h3{ font-size:19px; font-weight:800; margin:11px 0 8px; }
+  .jg .cap{ color:#cdddf3; font-size:12.5px; margin-bottom:4px; }
+  .jg ul.ico li{ color:#eaf1fb; font-size:12.5px; }
+  .jg ul.ico li::before{ background:var(--ambar2); }
+  /* staircase */
+  .stair{ display:flex; gap:13px; align-items:flex-start; background:#fbfcfe; border:1px solid var(--linea); border-left:5px solid var(--azul2); border-radius:12px; padding:14px 16px; margin-bottom:10px; }
+  .stair:nth-child(1){ margin-right:150px; } .stair:nth-child(2){ margin-right:100px; } .stair:nth-child(3){ margin-right:50px; }
+  .stair:last-child{ border-left-color:var(--ambar); background:#fff7ec; border-color:#f3d9ad; }
+  .stair .n{ flex:0 0 30px; height:30px; border-radius:8px; background:var(--azul2); color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center; font-size:14px; }
+  .stair:last-child .n{ background:var(--ambar); color:#3a2400; }
+  .stair h4{ font-size:14px; font-weight:800; color:var(--tinta); margin-bottom:2px; }
+  .stair p{ font-size:12.5px; color:var(--gris); margin:0; }
+  @media(max-width:640px){ .stair{ margin-right:0 !important; } }
+  /* timeline */
+  .tl{ position:relative; margin-left:8px; padding-left:26px; border-left:3px solid #dbe7fb; }
+  .tw{ position:relative; padding:0 0 20px; }
+  .tw::before{ content:""; position:absolute; left:-35px; top:2px; width:26px; height:26px; border-radius:50%; background:var(--azul2); border:3px solid #fff; box-shadow:0 0 0 1px #dbe7fb; color:#fff; font-size:12px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .tw.p1::before{ content:"1"; } .tw.p2::before{ content:"2"; } .tw.p3::before{ content:"3"; } .tw.p4::before{ content:"4"; }
+  .tw h4{ font-size:15px; font-weight:800; color:var(--azul); margin-bottom:1px; }
+  .tw .obj{ font-size:12.5px; font-weight:700; color:#b45309; margin-bottom:7px; }
+  .tw .cap{ font-size:12.5px; color:var(--gris); margin-bottom:4px; }
+  /* months */
+  .months{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  @media(max-width:760px){ .months{ grid-template-columns:1fr; } }
+  .month{ border:1px solid var(--linea); border-radius:12px; overflow:hidden; }
+  .month .mh{ background:var(--azul); color:#fff; padding:11px 15px; font-weight:800; font-size:15px; }
+  .month .mh span{ display:block; font-size:11px; font-weight:700; color:#9fc0ef; text-transform:uppercase; letter-spacing:.07em; }
+  .month .mb{ padding:13px 15px; }
+  .month .obj{ font-size:12px; color:var(--gris); margin-bottom:8px; }
+  /* metas / tiles */
+  .metas{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  @media(max-width:600px){ .metas{ grid-template-columns:1fr 1fr; } }
+  .tile{ background:#fbfcfe; border:1px solid var(--linea); border-radius:11px; padding:11px 13px 11px 28px; font-size:12.5px; font-weight:600; color:#334155; position:relative; }
+  .tile::before{ content:""; position:absolute; left:12px; top:15px; width:7px; height:7px; border-radius:50%; background:var(--ambar); }
+  /* table */
+  table{ width:100%; border-collapse:collapse; font-size:13px; }
+  th,td{ padding:11px 12px; border-bottom:1px solid var(--linea); text-align:left; vertical-align:top; }
+  th{ font-size:10.5px; text-transform:uppercase; letter-spacing:.05em; color:var(--gris); font-weight:700; }
+  td.who{ font-weight:800; color:var(--azul); white-space:nowrap; }
+  /* decisions */
+  .decs{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  @media(max-width:520px){ .decs{ grid-template-columns:1fr; } }
+  .dec{ display:flex; gap:11px; align-items:flex-start; background:#fbfcfe; border:1px solid var(--linea); border-radius:11px; padding:12px 14px; font-size:13px; color:#334155; }
+  .dec .n{ flex:0 0 26px; height:26px; border-radius:8px; background:#fff7ec; color:#b45309; font-weight:800; display:flex; align-items:center; justify-content:center; font-size:13px; }
+  /* callout */
+  .callout{ border-left:4px solid var(--ambar); background:#fff7ec; border-radius:0 10px 10px 0; padding:13px 16px; font-size:13.5px; color:#7c5e12; }
+  .callout.blue{ border-color:var(--azul2); background:#eef5ff; color:#3a5a86; }
+  .callout b{ color:inherit; }
+  /* accion final */
+  .accion{ background:var(--azul-dark); color:#fff; border-radius:16px; padding:26px 28px; }
+  .accion .big{ font-size:19px; font-weight:800; color:var(--ambar2); margin:8px 0 12px; }
+  .accion p{ font-size:14px; color:#dbe7fb; margin:6px 0; }
+  footer{ padding:20px 44px; font-size:11.5px; color:var(--gris); } footer b{ color:var(--tinta); }
+  @media print{ body{ background:#fff; } .wrap{ box-shadow:none; max-width:none; } section{ padding:20px 30px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- PORTADA -->
+  <header>
+    <h1>Plan de Relanzamiento Estratégico</h1>
+    <div class="brand">Edex Gobierna</div>
+    <p class="verdict">De producto invisible a marca de autoridad en contrataciones del Estado</p>
+    <div class="objbox">Objetivo: construir autoridad, generar confianza y activar rutas comerciales hacia simulador, curso e in-house.</div>
+    <div class="meta">Preparado por: Cristhian López (Lobo)</div>
+  </header>
+
+  <!-- TESIS -->
+  <section>
+    <div class="h2">Tesis del relanzamiento</div>
+    <div class="htitle">La punta de lanza no será el simulador. Será la autoridad.</div>
+    <p>Edex Gobierna ya tiene producto. Lo que todavía no tiene es suficiente atención, confianza y prueba pública.</p>
+    <p>Por eso, el relanzamiento no debe iniciar vendiendo otra vez el simulador en frío.</p>
+    <p>Debe iniciar con contenido de autoridad:</p>
+    <p>una clase maestra con docente experto, convertida en clips, artículos, publicaciones y piezas comerciales.</p>
+    <p>Desde ahí, Edex podrá derivar esa atención hacia:</p>
+    <ul class="ico">
+      <li>Simulador OECE.</li>
+      <li>Curso de preparación.</li>
+      <li>Capacitación in-house.</li>
+    </ul>
+    <div class="lbl">Lógica central</div>
+    <div class="chain">
+      <div class="cx">Contenido de autoridad</div><div class="ar">→</div>
+      <div class="cx">confianza</div><div class="ar">→</div>
+      <div class="cx">leads</div><div class="ar">→</div>
+      <div class="cx">conversión</div><div class="ar">→</div>
+      <div class="cx">prueba social</div><div class="ar">→</div>
+      <div class="cx last">B2B</div>
+    </div>
+  </section>
+
+  <!-- DIAGNÓSTICO -->
+  <section class="alt">
+    <div class="h2">Diagnóstico</div>
+    <div class="htitle">Edex tiene producto, pero no tiene entrada suficiente</div>
+    <p>El simulador existe. El demo existe. La plataforma tiene una base funcional.</p>
+    <p>Pero eso no ha sido suficiente para generar tracción.</p>
+    <p>El problema principal no es técnico ni de producto.</p>
+    <div class="lbl">El problema es de:</div>
+    <ul class="ico">
+      <li>Autoridad.</li>
+      <li>Visibilidad.</li>
+      <li>Confianza.</li>
+      <li>Activación comercial.</li>
+      <li>Prueba pública.</li>
+    </ul>
+    <div class="callout" style="margin-top:16px">El mercado todavía no tiene una razón fuerte para mirar a Edex, confiar en Edex y comprarle a Edex.</div>
+  </section>
+
+  <!-- EL ERROR -->
+  <section>
+    <div class="h2">El error que debemos evitar</div>
+    <div class="htitle">No relanzar otra vez desde el producto</div>
+    <p>El error sería asumir que el problema se resuelve simplemente promocionando más el simulador.</p>
+    <p>Pero si el simulador ya existe y su entrada ha sido casi cero, volver a ponerlo como puerta principal repite el mismo problema.</p>
+    <p>El simulador sigue siendo valioso, pero no debe ser la punta de lanza.</p>
+    <p>Debe cumplir otro rol:</p>
+    <p>herramienta de diagnóstico, práctica, conversión y respaldo dentro de un sistema más amplio.</p>
+    <div class="callout" style="margin-top:14px"><b>La entrada del relanzamiento será la autoridad.</b></div>
+  </section>
+
+  <!-- DECISIÓN ESTRATÉGICA -->
+  <section class="alt">
+    <div class="h2">Decisión estratégica</div>
+    <div class="htitle">No vamos a relanzar el simulador.<br>Vamos a relanzar la autoridad de Edex Gobierna.</div>
+    <p>La decisión central del plan es cambiar el punto de partida.</p>
+    <div class="ba">
+      <div class="barow old"><span class="batag">Antes</span><span class="ch">simulador → tráfico → venta</span></div>
+      <div class="barow new"><span class="batag">Ahora</span><span class="ch">autoridad → confianza → leads → simulador / curso / B2B</span></div>
+    </div>
+    <p style="margin-top:14px">El relanzamiento debe empezar con una pieza fuerte de autoridad que demuestre que Edex sabe, enseña bien y puede resolver problemas reales del mercado.</p>
+  </section>
+
+  <!-- OPORTUNIDAD -->
+  <section>
+    <div class="h2">Oportunidad</div>
+    <div class="htitle">La batalla no está solo en el producto. Está en la confianza.</div>
+    <p>El mercado tiene simuladores, cursos, centros de capacitación y universidades.</p>
+    <p>Pero hay un espacio poco trabajado:</p>
+    <p>una marca ágil, práctica y confiable que convierta conocimiento experto en preparación útil para funcionarios, proveedores y equipos.</p>
+    <p>Edex no debe competir solo por precio, ni por cantidad de preguntas, ni por tener "un simulador más".</p>
+    <div class="lbl">Debe competir por:</div>
+    <ul class="ico">
+      <li>Autoridad aplicada.</li>
+      <li>Docentes curados.</li>
+      <li>Contenido útil.</li>
+      <li>Claridad práctica.</li>
+      <li>Preparación real.</li>
+      <li>Capacidad de capacitar equipos.</li>
+    </ul>
+  </section>
+
+  <!-- POSICIONAMIENTO -->
+  <section class="alt">
+    <div class="h2">Posicionamiento</div>
+    <div class="htitle">Posicionamiento propuesto</div>
+    <div class="callout blue" style="font-size:15px">Edex Gobierna es una marca de preparación y capacitación en contrataciones del Estado que convierte conocimiento experto en herramientas prácticas para funcionarios, proveedores y equipos que necesitan certificarse, cumplir mejor y tomar mejores decisiones.</div>
+    <div class="cards g2" style="margin-top:14px">
+      <div class="cc"><h4>Versión corta:</h4><p style="font-size:15px;font-weight:700;color:var(--tinta)">Autoridad práctica en contrataciones del Estado</p></div>
+      <div class="cc"><h4>Versión de tono:</h4><p style="font-size:15px;font-weight:700;color:var(--tinta)">Calidad sin arrogancia para el funcionario de verdad</p></div>
+    </div>
+  </section>
+
+  <!-- LO QUE NO DEBE SER -->
+  <section>
+    <div class="h2">Lo que Edex no debe ser</div>
+    <div class="htitle">Para posicionarse bien, Edex también debe saber qué no es</div>
+    <div class="cards g2">
+      <div class="cc" style="border-left:4px solid var(--rojo)">
+        <h4 style="color:var(--rojo)">Edex no debe ser:</h4>
+        <ul class="ico no">
+          <li>Una fábrica de certificados.</li>
+          <li>Una universidad distante, cara o lenta.</li>
+          <li>Un simulador barato sin rostro.</li>
+          <li>Una marca que promete rigor sin demostrarlo.</li>
+          <li>Una empresa que habla desde arriba al funcionario.</li>
+        </ul>
+      </div>
+      <div class="cc" style="border-left:4px solid var(--verde)">
+        <h4 style="color:var(--verde)">Edex debe ser:</h4>
+        <ul class="ico ok">
+          <li>Serio, pero práctico.</li>
+          <li>Técnico, pero entendible.</li>
+          <li>Riguroso, pero cercano.</li>
+          <li>Accesible, pero no improvisado.</li>
+          <li>Útil para quien trabaja con procesos reales.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PÚBLICOS -->
+  <section class="alt">
+    <div class="h2">Públicos prioritarios</div>
+    <div class="htitle">A quién le habla el relanzamiento</div>
+    <div class="cards g2">
+      <div class="cc"><h4>1 · Funcionarios que necesitan certificarse</h4><p>Buscan aprobar, conservar el puesto, mejorar perfil o cumplir una exigencia.</p></div>
+      <div class="cc"><h4>2 · Proveedores del Estado</h4><p>Necesitan entender procesos, evitar errores y competir mejor.</p></div>
+      <div class="cc"><h4>3 · Entidades públicas y equipos</h4><p>Necesitan capacitar personal, ejecutar presupuesto, cumplir normas y reducir riesgos.</p></div>
+      <div class="cc"><h4>4 · Aliados de autoridad</h4><p>Docentes, cámaras, colegios profesionales, universidades e instituciones que pueden aportar credibilidad y convocatoria.</p></div>
+    </div>
+  </section>
+
+  <!-- MODELO DE CRECIMIENTO -->
+  <section>
+    <div class="h2">Modelo de crecimiento</div>
+    <div class="htitle">El relanzamiento como sistema</div>
+    <p>El plan no debe entenderse como una lista de acciones sueltas.</p>
+    <p>Debe funcionar como una cadena:</p>
+    <div class="chain">
+      <div class="cx">Autoridad</div><div class="ar">→</div>
+      <div class="cx">confianza</div><div class="ar">→</div>
+      <div class="cx">leads</div><div class="ar">→</div>
+      <div class="cx">conversión</div><div class="ar">→</div>
+      <div class="cx">prueba social</div><div class="ar">→</div>
+      <div class="cx last">B2B</div>
+    </div>
+    <p style="font-size:12.5px;color:var(--gris);margin-top:8px">Cada etapa cumple una función: la autoridad atrae; la confianza predispone; los leads permiten seguimiento; la conversión genera ingresos; la prueba social fortalece la marca; el B2B abre el ticket alto.</p>
+  </section>
+
+  <!-- MOTOR -->
+  <section class="alt">
+    <div class="h2">Motor del relanzamiento</div>
+    <div class="htitle">Una pieza madre de autoridad</div>
+    <p>El relanzamiento se construirá alrededor de una pieza central:</p>
+    <div class="jg" style="margin-top:10px">
+      <span class="tag">Pieza central</span>
+      <h3>Clase maestra gratuita con docente experto</h3>
+      <div class="cap">Características:</div>
+      <ul class="ico">
+        <li>Tema relevante para el mercado.</li>
+        <li>Docente con autoridad y capacidad pedagógica.</li>
+        <li>Público registrado.</li>
+        <li>Buena producción audiovisual.</li>
+        <li>Ronda de preguntas.</li>
+        <li>Llamada a la acción.</li>
+        <li>Permiso para reutilizar el contenido.</li>
+        <li>Diseño pensado para convertirse en clips, artículos y piezas comerciales.</li>
+      </ul>
+    </div>
+    <p style="margin-top:14px">Esta clase no es un evento aislado.</p>
+    <p><b>Es el activo madre del relanzamiento.</b></p>
+  </section>
+
+  <!-- POR QUÉ UNA CLASE MAESTRA -->
+  <section>
+    <div class="h2">Por qué una clase maestra</div>
+    <div class="htitle">La clase maestra resuelve varios problemas a la vez</div>
+    <p>Una buena clase maestra permite:</p>
+    <div class="cc" style="margin-top:8px">
+      <ul class="ico ok cols">
+        <li>Demostrar autoridad.</li>
+        <li>Presentar a un docente experto.</li>
+        <li>Generar confianza.</li>
+        <li>Captar leads.</li>
+        <li>Probar interés en un tema.</li>
+        <li>Obtener preguntas reales del público.</li>
+        <li>Producir contenido reutilizable.</li>
+        <li>Alimentar redes, web, newsletter y WhatsApp.</li>
+        <li>Abrir conversaciones comerciales.</li>
+        <li>Crear prueba social.</li>
+        <li>Validar futuros cursos o capacitaciones.</li>
+      </ul>
+    </div>
+    <p style="margin-top:14px">No se produce contenido por producir.</p>
+    <p><b>Se produce una pieza fuerte y luego se exprime estratégicamente.</b></p>
+  </section>
+
+  <!-- CASCADA -->
+  <section class="alt">
+    <div class="h2">Cascada de contenido</div>
+    <div class="htitle">De una clase deben salir muchas piezas</div>
+    <p>De la clase maestra pueden salir:</p>
+    <ul class="ico cols">
+      <li>Clips cortos para redes.</li>
+      <li>Publicaciones para LinkedIn de Percy.</li>
+      <li>Publicaciones para Edex.</li>
+      <li>Artículos para web.</li>
+      <li>Newsletter.</li>
+      <li>Piezas para WhatsApp.</li>
+      <li>Piezas de convocatoria.</li>
+      <li>Tráiler del curso.</li>
+      <li>Material comercial para B2B.</li>
+      <li>Testimonios.</li>
+      <li>Preguntas frecuentes.</li>
+      <li>Ideas para nuevas clases.</li>
+      <li>Temas para futuros cursos.</li>
+    </ul>
+    <p style="margin-top:16px">La clase completa no tiene que publicarse entera.</p>
+    <p>Lo que se publica son fragmentos que provoquen:</p>
+    <div class="qbox">
+      <span class="q">"estos saben"</span>
+      <span class="q">"quiero ver más"</span>
+      <span class="q">"quiero inscribirme"</span>
+      <span class="q">"quiero llevar esto a mi equipo"</span>
+    </div>
+  </section>
+
+  <!-- ROL DEL SIMULADOR -->
+  <section>
+    <div class="h2">Rol del simulador</div>
+    <div class="htitle">El simulador sigue siendo importante, pero cambia de lugar</div>
+    <p>El simulador no será la punta de lanza del relanzamiento.</p>
+    <div class="cc" style="margin-top:8px">
+      <h4>Su rol será:</h4>
+      <ul class="ico cols">
+        <li>Diagnosticar el nivel del usuario.</li>
+        <li>Dar práctica realista.</li>
+        <li>Reforzar la promesa de preparación.</li>
+        <li>Convertir interesados en usuarios.</li>
+        <li>Complementar el curso.</li>
+        <li>Dar respaldo tecnológico a la propuesta.</li>
+        <li>Servir como beneficio dentro de ofertas mayores.</li>
+        <li>Alimentar datos y seguimiento.</li>
+      </ul>
+    </div>
+    <div class="callout" style="margin-top:14px">
+      El simulador no abre solo la puerta.<br><b>La autoridad abre la puerta.</b><br>El simulador ayuda a convertir.
+    </div>
+  </section>
+
+  <!-- OFERTA ORDENADA -->
+  <section class="alt">
+    <div class="h2">Oferta ordenada</div>
+    <div class="htitle">La escalera comercial de Edex</div>
+    <div class="stair"><div class="n">1</div><div><h4>Entrada de atención</h4><p>Contenido de autoridad, clips, publicaciones, clase maestra, docentes, aliados.</p></div></div>
+    <div class="stair"><div class="n">2</div><div><h4>Entrada de captura</h4><p>Registro a clase, WhatsApp, newsletter, demo diagnóstico, formulario de interés.</p></div></div>
+    <div class="stair"><div class="n">3</div><div><h4>Conversión comercial</h4><p>Simulador OECE, curso de preparación, capacitación in-house, asesoría para equipos.</p></div></div>
+    <div class="stair"><div class="n">4</div><div><h4>Activos de largo plazo</h4><p>Docente Edex, base de datos propia, repositorio de contenidos, casos, testimonios, comunidad y alianzas.</p></div></div>
+  </section>
+
+  <!-- FASES -->
+  <section>
+    <div class="h2">Las cuatro fases</div>
+    <div class="htitle">Del terreno preparado a la conversión</div>
+    <div class="tl" style="margin-top:14px">
+      <div class="tw p1">
+        <h4>Fase 1: Preparar autoridad</h4>
+        <div class="obj">Objetivo: no lanzar otra vez en vacío</div>
+        <div class="cap">Antes de convocar, Edex debe preparar el terreno. Acciones:</div>
+        <ul class="ico cols">
+          <li>Definir docente experto.</li>
+          <li>Definir tema de la clase.</li>
+          <li>Definir fecha tentativa.</li>
+          <li>Preparar landing de registro.</li>
+          <li>Verificar embudo.</li>
+          <li>Corregir textos delicados de la web.</li>
+          <li>Preparar oferta al cierre.</li>
+          <li>Preparar propuesta B2B base.</li>
+          <li>Definir cesión de derechos.</li>
+          <li>Preparar mensajes de convocatoria.</li>
+          <li>Definir seguimiento a leads.</li>
+        </ul>
+      </div>
+      <div class="tw p2">
+        <h4>Fase 2: Producir la pieza madre</h4>
+        <div class="obj">Objetivo: crear el activo visible del relanzamiento</div>
+        <div class="cap">Acciones:</div>
+        <ul class="ico cols">
+          <li>Realizar clase gratuita.</li>
+          <li>Registrar asistentes.</li>
+          <li>Grabar con buena calidad.</li>
+          <li>Asegurar buen audio.</li>
+          <li>Incluir ronda de preguntas.</li>
+          <li>Cerrar con llamada a la acción.</li>
+          <li>Aplicar encuesta final.</li>
+          <li>Recoger testimonios iniciales.</li>
+          <li>Seleccionar los mejores momentos.</li>
+          <li>Ordenar material para la cascada.</li>
+        </ul>
+        <p style="font-size:12.5px;color:var(--gris);margin-top:7px">La clase debe diseñarse desde el inicio pensando en contenido, conversión y ventas.</p>
+      </div>
+      <div class="tw p3">
+        <h4>Fase 3: Distribuir la cascada</h4>
+        <div class="obj">Objetivo: convertir la clase en alcance y confianza</div>
+        <div class="cap">Acciones:</div>
+        <ul class="ico cols">
+          <li>Publicar clips.</li>
+          <li>Publicar posts en LinkedIn.</li>
+          <li>Mover contenido desde Percy y desde Edex.</li>
+          <li>Publicar artículos en web.</li>
+          <li>Alimentar newsletter.</li>
+          <li>Enviar piezas por WhatsApp.</li>
+          <li>Usar fragmentos para convocatoria.</li>
+          <li>Crear materiales para aliados.</li>
+          <li>Probar qué temas generan más respuesta.</li>
+          <li>Usar pauta solo sobre piezas que ya funcionen orgánicamente.</li>
+        </ul>
+      </div>
+      <div class="tw p4">
+        <h4>Fase 4: Convertir y documentar</h4>
+        <div class="obj">Objetivo: transformar autoridad en ingresos y prueba social</div>
+        <div class="cap">Acciones:</div>
+        <ul class="ico cols">
+          <li>Vender simulador donde tenga sentido.</li>
+          <li>Vender curso de preparación.</li>
+          <li>Abrir conversaciones B2B.</li>
+          <li>Enviar propuestas in-house.</li>
+          <li>Hacer seguimiento manual a leads.</li>
+          <li>Recoger testimonios.</li>
+          <li>Documentar resultados.</li>
+          <li>Publicar prueba social.</li>
+          <li>Evaluar métricas.</li>
+          <li>Preparar segunda clase o segunda campaña.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SISTEMA DE ACCIONES -->
+  <section class="alt">
+    <div class="h2">Sistema de acciones</div>
+    <div class="htitle">Las acciones no son frentes separados. Son partes de un sistema.</div>
+    <div class="cards g4">
+      <div class="cc"><h4>1 · Preparar el terreno</h4><p>Landing, formularios, pagos, WhatsApp, correos, base de leads y textos corregidos.</p></div>
+      <div class="cc"><h4>2 · Diseñar la clase maestra</h4><p>Tema, docente, promesa, estructura, duración, CTA y permisos de uso.</p></div>
+      <div class="cc"><h4>3 · Producir la clase</h4><p>Grabación, público, preguntas, buena producción y registro de asistentes.</p></div>
+      <div class="cc"><h4>4 · Convertir la clase en cascada</h4><p>Clips, posts, artículos, newsletter y piezas comerciales.</p></div>
+      <div class="cc"><h4>5 · Capturar leads</h4><p>Registro, demo, WhatsApp, newsletter y segmentación básica.</p></div>
+      <div class="cc"><h4>6 · Activar ofertas</h4><p>Simulador, curso y capacitación in-house.</p></div>
+      <div class="cc"><h4>7 · Abrir B2B</h4><p>Contactar entidades y aliados con respaldo de autoridad.</p></div>
+      <div class="cc"><h4>8 · Documentar prueba social</h4><p>Testimonios, comentarios, cifras, fotos, clips y resultados.</p></div>
+    </div>
+  </section>
+
+  <!-- PODCAST -->
+  <section>
+    <div class="h2">Podcast como laboratorio</div>
+    <div class="htitle">El podcast no será el eje del relanzamiento</div>
+    <p>El podcast puede mantenerse como formato complementario, pero no como punta de lanza.</p>
+    <p>Su mejor uso inicial será funcionar como laboratorio para probar:</p>
+    <ul class="ico">
+      <li>Docentes.</li>
+      <li>Temas.</li>
+      <li>Enfoques.</li>
+      <li>Preguntas frecuentes.</li>
+      <li>Capacidad de explicación.</li>
+      <li>Interés del público.</li>
+      <li>Posibilidades para futuros cursos o ponencias.</li>
+    </ul>
+    <p style="margin-top:14px">El podcast puede ayudar a identificar quién comunica mejor, qué temas generan más interés y qué conversaciones pueden escalar luego a clases maestras, cursos o capacitaciones.</p>
+    <div class="callout blue" style="margin-top:8px"><b>Rol recomendado del podcast</b><br>Laboratorio de curaduría docente y temas de interés para el ecosistema Edex.</div>
+  </section>
+
+  <!-- RESPONSABLES -->
+  <section class="alt">
+    <div class="h2">Responsables</div>
+    <div class="htitle">Quién hace qué</div>
+    <table>
+      <tbody>
+        <tr><td class="who">Percy</td><td>Autoridad técnica, red de contactos, selección y validación de docentes, apertura B2B, revisión técnica de mensajes clave.</td></tr>
+        <tr><td class="who">Luis</td><td>Web, demo, simulador, formularios, pagos, correos, base de leads, publicación técnica y soporte del embudo.</td></tr>
+        <tr><td class="who">Jocelyne</td><td>Seguimiento comercial, WhatsApp, coordinación de alumnos, operación académica, registro de interesados y apoyo en conversión.</td></tr>
+        <tr><td class="who">Cristhian / consultoría</td><td>Estrategia, narrativa, estructura del relanzamiento, guiones, mensajes, matriz de contenidos, piezas comerciales, calendario y seguimiento del sistema.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- CALENDARIO -->
+  <section>
+    <div class="h2">Calendario de 90 días</div>
+    <div class="htitle">El trimestre en tres tiempos</div>
+    <div class="months" style="margin-top:12px">
+      <div class="month">
+        <div class="mh"><span>Mes 1</span>Preparar</div>
+        <div class="mb">
+          <div class="obj">Objetivo: dejar lista la base antes de lanzar.</div>
+          <div class="lbl" style="margin-top:0">Acciones principales:</div>
+          <ul class="ico">
+            <li>Cerrar docente.</li>
+            <li>Cerrar tema.</li>
+            <li>Cerrar fecha.</li>
+            <li>Preparar landing.</li>
+            <li>Verificar embudo.</li>
+            <li>Corregir textos críticos.</li>
+            <li>Preparar oferta.</li>
+            <li>Preparar propuesta B2B.</li>
+            <li>Redactar convocatoria.</li>
+            <li>Definir matriz de contenido.</li>
+            <li>Definir seguimiento.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="month">
+        <div class="mh"><span>Mes 2</span>Lanzar autoridad</div>
+        <div class="mb">
+          <div class="obj">Objetivo: producir la pieza madre y empezar la cascada.</div>
+          <div class="lbl" style="margin-top:0">Acciones principales:</div>
+          <ul class="ico">
+            <li>Realizar clase maestra.</li>
+            <li>Publicar primeros clips.</li>
+            <li>Activar registro y seguimiento.</li>
+            <li>Mover contenido desde Percy y Edex.</li>
+            <li>Alimentar newsletter.</li>
+            <li>Invitar al demo.</li>
+            <li>Abrir venta o preventa del curso.</li>
+            <li>Iniciar conversaciones con entidades.</li>
+            <li>Recoger primeras señales de interés.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="month">
+        <div class="mh"><span>Mes 3</span>Convertir</div>
+        <div class="mb">
+          <div class="obj">Objetivo: transformar atención en ventas, reuniones y prueba social.</div>
+          <div class="lbl" style="margin-top:0">Acciones principales:</div>
+          <ul class="ico">
+            <li>Ejecutar curso.</li>
+            <li>Cerrar primeras ventas.</li>
+            <li>Agendar reuniones B2B.</li>
+            <li>Enviar propuestas.</li>
+            <li>Levantar testimonios.</li>
+            <li>Publicar resultados.</li>
+            <li>Evaluar métricas.</li>
+            <li>Decidir segunda clase maestra.</li>
+            <li>Ajustar oferta según aprendizajes.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MÉTRICAS -->
+  <section class="alt">
+    <div class="h2">Métricas de validación</div>
+    <div class="htitle">Cómo sabremos si funciona</div>
+    <p>No se medirá solo "alcance".</p>
+    <p>Se medirá si el sistema empieza a mover negocio.</p>
+    <div class="lbl">Métricas sugeridas:</div>
+    <ul class="ico cols">
+      <li>Registros a la clase.</li>
+      <li>Asistentes reales.</li>
+      <li>Leads segmentados.</li>
+      <li>Respuestas por WhatsApp.</li>
+      <li>Demos completados.</li>
+      <li>Ventas del simulador.</li>
+      <li>Inscritos al curso.</li>
+      <li>Reuniones B2B agendadas.</li>
+      <li>Propuestas enviadas.</li>
+      <li>Testimonios conseguidos.</li>
+      <li>Clips publicados.</li>
+      <li>Piezas con mejor respuesta.</li>
+      <li>Entidades interesadas.</li>
+    </ul>
+  </section>
+
+  <!-- ENTREGABLES -->
+  <section>
+    <div class="h2">Entregables concretos</div>
+    <div class="htitle">Qué debe producir este plan</div>
+    <div class="lbl">Entregables:</div>
+    <ul class="ico cols">
+      <li>Documento estratégico final.</li>
+      <li>Tesis del relanzamiento.</li>
+      <li>Posicionamiento.</li>
+      <li>Mapa de públicos.</li>
+      <li>Arquitectura de oferta.</li>
+      <li>Plan de clase maestra.</li>
+      <li>Guion base de la clase.</li>
+      <li>Estructura de landing.</li>
+      <li>Matriz de cascada de contenido.</li>
+      <li>Mensajes de convocatoria.</li>
+      <li>Secuencia de seguimiento.</li>
+      <li>Propuesta B2B base.</li>
+      <li>Calendario de 90 días.</li>
+      <li>Cuadro de responsables.</li>
+      <li>Métricas de validación.</li>
+      <li>Lista de decisiones requeridas.</li>
+    </ul>
+  </section>
+
+  <!-- DECISIONES -->
+  <section class="alt">
+    <div class="h2">Decisiones requeridas</div>
+    <div class="htitle">Qué deben decidir los socios</div>
+    <p>Para ejecutar el relanzamiento, se deben cerrar estas decisiones:</p>
+    <div class="decs" style="margin-top:12px">
+      <div class="dec"><div class="n">1</div><div>Quién será el primer docente experto.</div></div>
+      <div class="dec"><div class="n">2</div><div>Cuál será el tema de la clase maestra.</div></div>
+      <div class="dec"><div class="n">3</div><div>Cuál será la fecha tentativa.</div></div>
+      <div class="dec"><div class="n">4</div><div>Cuánto presupuesto se aprueba para producción.</div></div>
+      <div class="dec"><div class="n">5</div><div>Qué oferta se venderá al cierre.</div></div>
+      <div class="dec"><div class="n">6</div><div>Quién hará seguimiento a los leads.</div></div>
+      <div class="dec"><div class="n">7</div><div>Cuál será la meta mínima de validación.</div></div>
+      <div class="dec"><div class="n">8</div><div>Qué prioridad tendrá B2B durante los próximos 90 días.</div></div>
+    </div>
+  </section>
+
+  <!-- CIERRE -->
+  <section style="border-bottom:none">
+    <div class="h2">Cierre</div>
+    <div class="htitle">La autoridad será la punta de lanza</div>
+    <div class="accion">
+      <p>El relanzamiento no debe empezar intentando vender otra vez el simulador en frío.</p>
+      <p>Debe empezar creando una razón para que el mercado mire a Edex.</p>
+      <p>Esa razón será el contenido de autoridad:</p>
+      <p>una clase maestra fuerte, convertida en clips y piezas útiles, capaz de demostrar que Edex sabe, que sus docentes enseñan bien y que su propuesta puede ayudar a funcionarios, proveedores y equipos reales.</p>
+      <p>El simulador sigue siendo valioso.</p>
+      <p>Pero no será la punta de lanza.</p>
+      <div class="big">La punta de lanza será la autoridad.</div>
+      <p>Desde ahí, Edex podrá convertir atención en leads, leads en ventas, ventas en prueba social y prueba social en oportunidades B2B.</p>
+    </div>
+  </section>
+
+  <footer>
+    <b>Plan de Relanzamiento Estratégico · Edex Gobierna</b> · Preparado por Cristhian López (Lobo) · julio 2026
+  </footer>
+
+</div>
+</body>
+</html>
